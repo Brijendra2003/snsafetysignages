@@ -75,12 +75,17 @@ export default async function AboutPage() {
           <div className="reveal-scale relative">
             <div className="relative overflow-hidden rounded-[2rem] bg-brand-900 p-8 text-brand-100 shadow-lift sm:p-10">
               <div aria-hidden className="absolute -top-16 -right-16 size-60 rounded-full bg-accent-600/30 blur-3xl" />
-              <p className="hand text-3xl text-safety-400">Est. 2021</p>
-              <p className="mt-4 text-xl leading-relaxed text-white">
-                “We started SN Safety because we saw too many sites with faded, non-compliant signs. People deserve
-                to find the exit in the dark, and businesses deserve signs they can trust in an audit.”
+              <p className="eyebrow relative text-safety-400!">Our commitment</p>
+              <h2 className="relative mt-3 text-2xl leading-tight font-extrabold text-white! sm:text-3xl">
+                Safety Is Not Just Our Business. <span className="text-safety-400">It&apos;s Our Responsibility.</span>
+              </h2>
+              <p className="relative mt-5 text-base leading-relaxed text-brand-100 sm:text-lg">
+                “At SN Safety, we believe every workplace deserves the right protection. We are committed to providing
+                high-quality safety signage, emergency exit lights and reliable safety solutions that help protect lives,
+                guide people during emergencies and create safer workplaces. Our focus is on quality, visibility and
+                reliability in every product we deliver.”
               </p>
-              <p className="mt-6 text-sm font-semibold text-brand-200">— Founder, SN Safety &amp; Signages</p>
+              <p className="relative mt-6 text-sm font-semibold text-brand-200">— Team SN Safety</p>
             </div>
             <div className="absolute -right-4 -bottom-6 hidden rounded-2xl bg-white px-5 py-4 shadow-lift ring-1 ring-ink-100 sm:block">
               <p className="font-display text-3xl font-extrabold text-accent-600">
