@@ -92,7 +92,7 @@ export function AdminSidebar({ badges, footer, pathname }: SidebarProps & { path
   const brand = (
     <Link href="/admin" className="flex items-center gap-2.5 px-5 py-5">
       <span className="grid size-10 place-items-center rounded-xl bg-white p-1">
-        <Image src="/brand/mark.png" alt="" width={400} height={304} className="h-auto w-full" />
+        <Image src="/brand/mark.png" alt="" width={519} height={381} className="h-auto w-full" />
       </span>
       <span className="leading-tight">
         <span className="block font-display text-base font-extrabold text-white">SN Safety</span>
@@ -116,7 +116,7 @@ export function AdminSidebar({ badges, footer, pathname }: SidebarProps & { path
       <div className="sticky top-0 z-40 flex h-14 items-center justify-between bg-brand-950 px-3 lg:hidden print:hidden">
         <Link href="/admin" className="flex items-center gap-2">
           <span className="grid size-8 place-items-center rounded-lg bg-white p-0.5">
-            <Image src="/brand/mark.png" alt="" width={400} height={304} className="h-auto w-full" />
+            <Image src="/brand/mark.png" alt="" width={519} height={381} className="h-auto w-full" />
           </span>
           <span className="font-display font-extrabold text-white">SN Admin</span>
         </Link>

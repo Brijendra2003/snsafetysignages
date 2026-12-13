@@ -22,7 +22,7 @@ export async function Footer() {
       <div className="container-page grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
         <div>
           <Link href="/" aria-label={`${site.name}, home`} className="inline-block">
-            <Image src="/brand/logo-light.png" alt={site.name} width={640} height={414} className="h-20 w-auto" />
+            <Image src="/brand/logo-light.png" alt={site.name} width={1000} height={234} className="h-14 w-auto" />
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-brand-200/80">
             Manufacturer of safety signages, emergency lights and evacuation plans. Made in Vasai, delivered across India.
@@ -64,7 +64,7 @@ export async function Footer() {
             </li>
             {settings.catalog_url && (
               <li>
-                <a href={settings.catalog_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 transition hover:text-white">
+                <a href="/catalogue" download className="inline-flex items-center gap-1.5 transition hover:text-white">
                   <Download className="size-3.5" /> Download Catalogue
                 </a>
               </li>

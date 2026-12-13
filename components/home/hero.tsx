@@ -1,36 +1,59 @@
-import { ArrowRight, BadgeCheck, MapPin, Phone, Truck, Zap } from "lucide-react";
+import { ArrowRight, Award, MapPin, Phone, Truck, Zap } from "lucide-react";
+import Image from "next/image";
 import { Character } from "@/components/site/character";
 import { WhatsAppIcon } from "@/components/ui/brand-icons";
 import { ButtonAnchor, ButtonLink } from "@/components/ui/button";
 import { FloatingDecor } from "@/components/ui/floating-decor";
-import { SignArt } from "@/components/ui/sign-art";
 import { characters } from "@/lib/characters";
 import { getSettings } from "@/lib/data/public";
 import { standards, telLink, whatsappLink } from "@/lib/site";
 
-/** Vector stage shown until a 3D hero character is supplied. */
+/** Product photo stage shown until a 3D hero character is supplied. Images live in /public/hero. */
 function HeroScene() {
   return (
     <div className="relative aspect-[1/1.02] w-full">
       <div className="blob absolute inset-[6%] bg-gradient-to-br from-brand-100 via-white to-accent-100" />
       <div className="absolute inset-[14%] rounded-full border-2 border-dashed border-brand-200" />
-      <div className="anim-float absolute top-[6%] left-[16%] w-[60%]" style={{ ["--dur" as string]: "7s", ["--dy" as string]: "-12px", ["--spin" as string]: "0deg" }}>
-        <div className="drop-shadow-[0_24px_30px_rgba(22,163,74,0.35)]">
-          <SignArt kind="exit" title="LED exit light" />
-        </div>
+      <div className="anim-float absolute top-[10%] left-[16%] w-[40%]" style={{ ["--rot" as string]: "-7deg", ["--dur" as string]: "7s", ["--dy" as string]: "-10px", ["--spin" as string]: "2deg" }}>
+        <Image
+          src="/hero/emergency-exit-light-red.png"
+          alt="Twin-lamp LED emergency light with red EXIT sign"
+          width={800}
+          height={786}
+          priority
+          sizes="(min-width: 640px) 240px, 40vw"
+          className="h-auto w-full drop-shadow-[0_18px_22px_rgba(15,23,42,0.18)]"
+        />
       </div>
-      <div className="anim-float absolute top-[48%] left-[2%] w-[34%]" style={{ ["--rot" as string]: "-8deg", ["--dur" as string]: "8s", ["--delay" as string]: "-2s", ["--spin" as string]: "4deg" }}>
-        <div className="drop-shadow-[0_18px_24px_rgba(15,23,42,0.25)]">
-          <SignArt kind="warning" title="Warning sign" />
-        </div>
+      <div className="anim-float absolute top-[58%] left-[6%] w-[27%]" style={{ ["--rot" as string]: "-5deg", ["--dur" as string]: "8s", ["--delay" as string]: "-2s", ["--spin" as string]: "3deg" }}>
+        <Image
+          src="/hero/glow-exit-sign-arrow.png"
+          alt="Glow-in-the-dark exit sign with direction arrow"
+          width={636}
+          height={323}
+          sizes="(min-width: 640px) 162px, 27vw"
+          className="h-auto w-full drop-shadow-[0_8px_14px_rgba(22,163,74,0.25)]"
+        />
       </div>
-      <div className="anim-float absolute top-[54%] right-[4%] w-[28%]" style={{ ["--rot" as string]: "7deg", ["--dur" as string]: "9s", ["--delay" as string]: "-4s", ["--spin" as string]: "-4deg" }}>
-        <div className="drop-shadow-[0_18px_24px_rgba(15,23,42,0.22)]">
-          <SignArt kind="prohibition" title="Prohibition sign" />
-        </div>
+      <div className="anim-float absolute top-[32%] right-[5%] w-[28%]" style={{ ["--rot" as string]: "4deg", ["--dur" as string]: "9s", ["--delay" as string]: "-4s", ["--spin" as string]: "-3deg" }}>
+        <Image
+          src="/hero/emergency-exit-light-green.png"
+          alt="Twin-lamp LED emergency light with green EXIT sign"
+          width={800}
+          height={788}
+          sizes="(min-width: 640px) 168px, 28vw"
+          className="h-auto w-full drop-shadow-[0_14px_20px_rgba(15,23,42,0.18)]"
+        />
       </div>
-      <div className="anim-float absolute bottom-[0%] left-[36%] w-[30%]" style={{ ["--dur" as string]: "6.5s", ["--delay" as string]: "-1s", ["--spin" as string]: "6deg" }}>
-        <SignArt kind="tape-hazard" title="Hazard tape" />
+      <div className="anim-float absolute bottom-[14%] left-[36%] w-[31%]" style={{ ["--dur" as string]: "6.5s", ["--delay" as string]: "-1s", ["--spin" as string]: "5deg" }}>
+        <Image
+          src="/hero/glow-exit-arrow-tape.png"
+          alt="Photoluminescent exit arrow floor marking tape roll"
+          width={800}
+          height={534}
+          sizes="(min-width: 640px) 186px, 31vw"
+          className="h-auto w-full drop-shadow-[0_10px_16px_rgba(101,163,13,0.25)]"
+        />
       </div>
     </div>
   );
@@ -47,29 +70,20 @@ export async function Hero() {
 
       <div className="container-page relative grid items-center gap-8 pt-8 pb-12 lg:grid-cols-[1.05fr_1fr] lg:gap-4 lg:pt-14 lg:pb-20">
         <div className="max-w-xl">
-          <p
-            className="eyebrow anim-intro inline-flex items-center gap-2 rounded-full bg-accent-50 py-1.5 pr-3.5 pl-2 ring-1 ring-accent-100"
-            style={{ ["--d" as string]: "0ms" }}
-          >
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent-500 opacity-60 motion-reduce:hidden" />
-              <span className="relative inline-flex size-2 rounded-full bg-accent-600" />
-            </span>
-            Manufacturer · Vasai, Mumbai
-          </p>
+         
 
           <h1
             id="hero-title"
             className="mt-5 text-[2.6rem] leading-[0.98] font-extrabold tracking-[-0.04em] sm:text-6xl lg:text-[3.9rem] xl:text-[4.3rem]"
           >
             <span className="anim-intro block" style={{ ["--d" as string]: "100ms" }}>
-              Safety Signs
+              Safety Signages
             </span>
             <span className="anim-intro block" style={{ ["--d" as string]: "160ms" }}>
-              &amp; Exit Lights
+              built for
             </span>
             <span className="anim-intro relative inline-block text-accent-600" style={{ ["--d" as string]: "220ms" }}>
-              made to be seen.
+              safer workplaces.
               <svg aria-hidden viewBox="0 0 300 20" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-3 w-full text-safety-400">
                 <path className="anim-draw" pathLength={1} d="M4 14 C 80 4, 200 4, 296 12" stroke="currentColor" strokeWidth="6" fill="none" strokeLinecap="round" />
               </svg>
@@ -77,11 +91,12 @@ export async function Hero() {
           </h1>
 
           <p className="anim-intro mt-7 text-xl leading-snug font-semibold text-ink-900 sm:text-2xl" style={{ ["--d" as string]: "340ms" }}>
-            ISO 7010 compliant, made in-house, delivered across India.
+            SN Safety Signages is a trusted manufacturer and supplier of high-quality safety signage and safety products.
           </p>
           <p className="anim-intro mt-4 text-base leading-relaxed text-ink-500 sm:text-lg" style={{ ["--d" as string]: "440ms" }}>
-            Safety signages, LED emergency &amp; exit lights, glow-in-the-dark signs, evacuation plans and floor marking
-            tapes for factories, hospitals, offices, metros and construction sites. Bulk orders dispatched in 48–72 hours.
+            We provide reliable, durable and industry-standard safety solutions for factories, hospitals, offices, commercial
+            buildings and construction sites. We focus on quality, visibility and safety to help create safer workplaces and
+            public environments.
           </p>
 
           <div className="anim-intro mt-8 flex flex-wrap items-center gap-3" style={{ ["--d" as string]: "540ms" }}>
@@ -129,18 +144,18 @@ export async function Hero() {
         <div className="anim-intro relative mx-auto w-full max-w-[600px] lg:-mr-6" style={{ ["--d" as string]: "250ms" }}>
           <Character slot={characters.hero} priority fallback={<HeroScene />} />
 
-          <div className="anim-float absolute top-[20%] right-0 sm:right-2" style={{ ["--dur" as string]: "6s", ["--dy" as string]: "-10px", ["--spin" as string]: "0deg" }}>
+          <div className="anim-float absolute top-[8%] right-0 sm:right-2" style={{ ["--dur" as string]: "6s", ["--dy" as string]: "-10px", ["--spin" as string]: "0deg" }}>
             <div className="anim-pop flex items-center gap-2.5 rounded-2xl bg-white/95 py-2.5 pr-4 pl-2.5 shadow-lift ring-1 ring-ink-100 backdrop-blur" style={{ ["--d" as string]: "1100ms" }}>
-              <span className="grid size-9 place-items-center rounded-xl bg-success-50 text-success-600">
-                <BadgeCheck className="size-5" />
+              <span className="grid size-9 place-items-center rounded-xl bg-amber-50 text-amber-500">
+                <Award className="size-5" />
               </span>
               <span className="leading-tight">
-                <span className="block text-[0.8rem] font-bold text-ink-900">ISO 7010 compliant</span>
-                <span className="block text-[0.7rem] text-ink-500">Audit &amp; Fire NOC ready</span>
+                <span className="block text-[0.8rem] font-extrabold tracking-wide text-ink-900 uppercase">Best Seller</span>
+                <span className="block text-[0.7rem] text-ink-500">Twin LED Exit Light</span>
               </span>
             </div>
           </div>
-          <div className="anim-float absolute right-0 bottom-[6%] sm:right-4" style={{ ["--dur" as string]: "7s", ["--dy" as string]: "-12px", ["--delay" as string]: "-2s", ["--spin" as string]: "0deg" }}>
+          <div className="anim-float absolute right-0 bottom-[2%] sm:right-4" style={{ ["--dur" as string]: "7s", ["--dy" as string]: "-12px", ["--delay" as string]: "-2s", ["--spin" as string]: "0deg" }}>
             <div className="anim-pop flex items-center gap-2.5 rounded-2xl bg-white/95 py-2.5 pr-4 pl-2.5 shadow-lift ring-1 ring-ink-100 backdrop-blur" style={{ ["--d" as string]: "1300ms" }}>
               <span className="grid size-9 place-items-center rounded-xl bg-accent-50 text-accent-600">
                 <Truck className="size-5" />

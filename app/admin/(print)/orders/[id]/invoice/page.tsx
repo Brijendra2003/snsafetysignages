@@ -31,7 +31,7 @@ async function Invoice({ params }: Pick<PageProps<"/admin/orders/[id]/invoice">,
       <article className="mx-auto max-w-3xl bg-white p-8 text-sm text-ink-700 shadow-lift sm:p-12 print:max-w-none print:p-0 print:shadow-none">
         <header className="flex items-start justify-between gap-6 border-b-4 border-accent-600 pb-6">
           <div>
-            <Image src="/brand/logo.png" alt={site.name} width={640} height={414} className="h-16 w-auto" />
+            <Image src="/brand/logo.png" alt={site.name} width={1620} height={332} className="h-12 w-auto" />
             <p className="mt-3 max-w-xs text-xs leading-relaxed">{settings.address}</p>
             <p className="mt-1 text-xs">
               {settings.phone} · {settings.email}

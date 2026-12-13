@@ -20,7 +20,7 @@ export function Preloader() {
         <div className="flex flex-col items-center">
           <div className="relative">
             <span className="absolute inset-0 -m-6 animate-ping rounded-full bg-accent-100 opacity-60 [animation-duration:1.8s]" />
-            <Image src="/brand/mark.png" alt="" width={400} height={304} priority className="anim-pop relative h-24 w-auto" />
+            <Image src="/brand/mark.png" alt="" width={519} height={381} priority className="anim-pop relative h-24 w-auto" />
           </div>
           <p className="anim-intro mt-6 font-display text-xl font-extrabold tracking-tight text-ink-900" style={{ ["--d" as string]: "150ms" }}>
             SN Safety <span className="text-accent-600">&amp;</span> Signages

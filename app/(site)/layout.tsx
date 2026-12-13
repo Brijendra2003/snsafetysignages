@@ -21,8 +21,8 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
         Skip to content
       </a>
       <TopBar />
-      <Suspense fallback={<Header phone={settings.phone} whatsapp={settings.whatsapp} pathname={null} />}>
-        <HeaderRoute phone={settings.phone} whatsapp={settings.whatsapp} />
+      <Suspense fallback={<Header phone={settings.phone} whatsapp={settings.whatsapp} hasCatalogue={Boolean(settings.catalog_url)} pathname={null} />}>
+        <HeaderRoute phone={settings.phone} whatsapp={settings.whatsapp} hasCatalogue={Boolean(settings.catalog_url)} />
       </Suspense>
       <main id="main" className="flex-1">
         {children}

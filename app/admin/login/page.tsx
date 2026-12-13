@@ -19,7 +19,7 @@ export default function LoginPage({ searchParams }: PageProps<"/admin/login">) {
         <div aria-hidden className="absolute -top-24 -right-24 size-96 rounded-full bg-accent-600/25 blur-3xl" />
         <div aria-hidden className="absolute -bottom-24 -left-10 size-96 rounded-full bg-brand-600/30 blur-3xl" />
         <Link href="/" className="relative">
-          <Image src="/brand/logo-light.png" alt="SN Safety & Signages" width={640} height={414} priority className="h-20 w-auto" />
+          <Image src="/brand/logo-light.png" alt="SN Safety & Signages" width={1000} height={234} priority className="h-14 w-auto" />
         </Link>
         <div className="relative">
           <div className="anim-float mb-10 w-56" style={{ ["--rot" as string]: "-4deg", ["--spin" as string]: "4deg" }}>
@@ -38,7 +38,7 @@ export default function LoginPage({ searchParams }: PageProps<"/admin/login">) {
       <div className="flex items-center justify-center px-4 py-12">
         <div className="w-full max-w-sm">
           <Link href="/" className="lg:hidden">
-            <Image src="/brand/logo.png" alt="SN Safety & Signages" width={640} height={414} priority className="mx-auto h-16 w-auto" />
+            <Image src="/brand/logo.png" alt="SN Safety & Signages" width={1620} height={332} priority className="mx-auto h-12 w-auto" />
           </Link>
           <span className="mt-8 grid size-12 place-items-center rounded-2xl bg-brand-50 text-brand-700 lg:mt-0">
             <ShieldCheck className="size-6" />

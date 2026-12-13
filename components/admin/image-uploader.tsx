@@ -2,31 +2,8 @@
 
 import { ArrowLeft, ArrowRight, ImagePlus, Link2, LoaderCircle, Trash2 } from "lucide-react";
 import { useRef, useState } from "react";
+import { uploadToCloudinary } from "@/lib/cloudinary-upload";
 import { cldUrl, cn } from "@/lib/utils";
-
-type Signature = { cloudName: string; apiKey: string; folder: string; timestamp: number; signature: string };
-
-async function uploadToCloudinary(file: File, folder: string): Promise<string> {
-  const res = await fetch("/api/admin/cloudinary-signature", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ folder }),
-  });
-  const sig = (await res.json().catch(() => ({}))) as Partial<Signature> & { error?: string };
-  if (!res.ok || !sig.signature) throw new Error(sig.error ?? "Could not start upload. Are you still signed in?");
-
-  const body = new FormData();
-  body.append("file", file);
-  body.append("api_key", sig.apiKey!);
-  body.append("timestamp", String(sig.timestamp));
-  body.append("signature", sig.signature);
-  body.append("folder", sig.folder!);
-
-  const upload = await fetch(`https://api.cloudinary.com/v1_1/${sig.cloudName}/image/upload`, { method: "POST", body });
-  const data = (await upload.json()) as { secure_url?: string; error?: { message: string } };
-  if (!upload.ok || !data.secure_url) throw new Error(data.error?.message ?? "Upload failed");
-  return data.secure_url;
-}
 
 const MAX_BYTES = 8 * 1024 * 1024;
 

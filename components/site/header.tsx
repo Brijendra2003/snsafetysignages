@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ClipboardList, Menu, Phone, X } from "lucide-react";
+import { ArrowRight, ClipboardList, Download, Menu, Phone, X } from "lucide-react";
 import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useState, type ReactNode } from "react";
@@ -29,14 +29,14 @@ function isActive(pathname: string | null, href: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
 }
 
-type HeaderProps = { phone: string; whatsapp: string; logo?: ReactNode };
+type HeaderProps = { phone: string; whatsapp: string; logo?: ReactNode; hasCatalogue?: boolean };
 
 /** Reads the URL for active links; render inside <Suspense> with <Header pathname={null}> as fallback. */
 export function HeaderRoute(props: HeaderProps) {
   return <Header {...props} pathname={usePathname()} />;
 }
 
-export function Header({ phone, whatsapp, logo, pathname }: HeaderProps & { pathname: string | null }) {
+export function Header({ phone, whatsapp, logo, hasCatalogue, pathname }: HeaderProps & { pathname: string | null }) {
   const { count } = useQuote();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -94,6 +94,18 @@ export function Header({ phone, whatsapp, logo, pathname }: HeaderProps & { path
         </nav>
 
         <div className="flex items-center gap-2">
+          {hasCatalogue && (
+            // Plain <a>: /catalogue is a file download (route handler), not a page.
+            <a
+              href="/catalogue"
+              download
+              aria-label="Download catalogue (PDF)"
+              className="grid h-11 min-w-11 place-items-center rounded-xl text-sm font-semibold text-ink-900 ring-1 ring-ink-300/70 transition hover:-translate-y-0.5 hover:text-brand-700 hover:ring-brand-600/50 max-sm:hidden xl:flex xl:gap-2 xl:px-4"
+            >
+              <Download className="size-5 xl:size-4.5" />
+              <span className="hidden xl:inline">Catalogue</span>
+            </a>
+          )}
           <Link
             href="/quote"
             aria-label={`Quote basket, ${count} item${count === 1 ? "" : "s"}`}
@@ -146,6 +158,11 @@ export function Header({ phone, whatsapp, logo, pathname }: HeaderProps & { path
               <Link href="/contact" className={buttonClasses({ size: "lg" })}>
                 Get Free Quote
               </Link>
+              {hasCatalogue && (
+                <a href="/catalogue" download className={buttonClasses({ variant: "secondary" })}>
+                  <Download className="size-4" /> Download Catalogue
+                </a>
+              )}
               <div className="grid grid-cols-2 gap-3">
                 <a href={telLink(phone)} className={buttonClasses({ variant: "secondary" })}>
                   <Phone className="size-4" /> Call

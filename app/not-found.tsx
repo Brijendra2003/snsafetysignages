@@ -25,7 +25,7 @@ export default function NotFound() {
         </div>
         <div className="text-center md:text-left">
           <Link href="/" className="inline-block">
-            <Image src="/brand/mark.png" alt="SN Safety & Signages" width={400} height={304} className="mx-auto h-12 w-auto md:mx-0" />
+            <Image src="/brand/mark.png" alt="SN Safety & Signages" width={519} height={381} className="mx-auto h-12 w-auto md:mx-0" />
           </Link>
           <p className="eyebrow mt-8">Error 404</p>
           <h1 className="mt-3 text-4xl leading-[1.05] font-extrabold sm:text-5xl">

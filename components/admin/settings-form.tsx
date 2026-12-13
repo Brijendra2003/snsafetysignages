@@ -3,6 +3,7 @@
 import { Plus, Trash2 } from "lucide-react";
 import { useActionState, useState } from "react";
 import { saveSettings } from "@/app/admin/actions/content";
+import { CatalogueUploader } from "@/components/admin/catalogue-uploader";
 import { FormMessage, SubmitButton } from "@/components/admin/client-ui";
 import { adminInput, Card, Field } from "@/components/admin/ui";
 import type { ActionState, SiteSettings, Stat } from "@/lib/types";
@@ -50,7 +51,12 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
       </Card>
 
       <div className="space-y-6">
-        <Card title="Social & catalogue links">
+        <Card title="Product catalogue">
+          <CatalogueUploader name="catalog_url" defaultValue={v?.catalog_url ?? settings.catalog_url} />
+          {e.catalog_url && <p className="mt-2 text-xs text-accent-700">{e.catalog_url}</p>}
+        </Card>
+
+        <Card title="Social links">
           <div className="grid gap-4">
             {(
               [
@@ -58,7 +64,6 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
                 ["instagram_url", "Instagram"],
                 ["linkedin_url", "LinkedIn"],
                 ["youtube_url", "YouTube"],
-                ["catalog_url", "Catalogue PDF link"],
               ] as const
             ).map(([k, label]) => (
               <Field key={k} label={label} name={k} error={e[k]}>

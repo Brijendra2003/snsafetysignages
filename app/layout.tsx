@@ -1,12 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, DM_Sans, Kalam } from "next/font/google";
+import { Barlow, DM_Sans, Kalam } from "next/font/google";
 import { Suspense } from "react";
 import { RouteSpinner } from "@/components/ui/route-spinner";
 import { site } from "@/lib/site";
 import "./globals.css";
 
 const body = DM_Sans({ variable: "--font-body", subsets: ["latin"], display: "swap" });
-const display = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], display: "swap" });
+// Heading font. To try another one, swap the import + this call; everything else reads --font-heading.
+const display = Barlow({
+  variable: "--font-heading",
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  display: "swap",
+});
 const hand = Kalam({ variable: "--font-kalam", subsets: ["latin"], weight: ["400", "700"], display: "swap" });
 
 export const metadata: Metadata = {
@@ -32,7 +38,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     locale: "en_IN",
-    images: [{ url: "/brand/logo.png", width: 640, height: 414, alt: site.name }],
+    images: [{ url: "/brand/logo.png", width: 1620, height: 332, alt: site.name }],
   },
   robots: { index: true, follow: true },
 };
