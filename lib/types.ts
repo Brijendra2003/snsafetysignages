@@ -139,6 +139,20 @@ export type Testimonial = {
   is_active: boolean;
 };
 
+export type Certificate = {
+  id: string;
+  title: string;
+  issuer: string | null;
+  certificate_no: string | null;
+  issued_on: string | null; // YYYY-MM-DD
+  valid_until: string | null; // YYYY-MM-DD, null = no expiry
+  description: string | null;
+  image_url: string;
+  file_url: string | null;
+  sort_order: number;
+  is_active: boolean;
+};
+
 export type Stat = { value: number; suffix?: string; label: string };
 
 export type SiteSettings = {

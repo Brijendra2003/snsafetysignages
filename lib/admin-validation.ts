@@ -151,6 +151,35 @@ export const testimonialSchema = z.object({
   is_active: z.boolean(),
 });
 
+const optionalDate = z
+  .string()
+  .trim()
+  .transform((v) => (v === "" ? null : v))
+  .refine((v) => v === null || /^\d{4}-\d{2}-\d{2}$/.test(v), "Invalid date");
+
+export const certificateSchema = z
+  .object({
+    title: z.string().trim().min(2, "Title is required").max(160),
+    issuer: text(160),
+    certificate_no: text(80),
+    issued_on: optionalDate,
+    valid_until: optionalDate,
+    description: text(600),
+    image_url: z
+      .string()
+      .trim()
+      .min(1, "Upload an image of the certificate")
+      .max(500)
+      .refine((v) => /^https?:\/\//i.test(v), "Must start with http:// or https://"),
+    file_url: url,
+    sort_order: z.coerce.number().int().min(0).max(10000),
+    is_active: z.boolean(),
+  })
+  .refine((c) => !c.issued_on || !c.valid_until || c.valid_until >= c.issued_on, {
+    path: ["valid_until"],
+    message: "Expiry must be after the issue date",
+  });
+
 export const settingsSchema = z.object({
   phone: z.string().trim().min(6, "Phone is required").max(30),
   phone_alt: text(30),

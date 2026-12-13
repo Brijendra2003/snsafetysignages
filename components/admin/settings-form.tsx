@@ -3,7 +3,7 @@
 import { Plus, Trash2 } from "lucide-react";
 import { useActionState, useState } from "react";
 import { saveSettings } from "@/app/admin/actions/content";
-import { CatalogueUploader } from "@/components/admin/catalogue-uploader";
+import { PdfUploader } from "@/components/admin/pdf-uploader";
 import { FormMessage, SubmitButton } from "@/components/admin/client-ui";
 import { adminInput, Card, Field } from "@/components/admin/ui";
 import type { ActionState, SiteSettings, Stat } from "@/lib/types";
@@ -52,7 +52,17 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
 
       <div className="space-y-6">
         <Card title="Product catalogue">
-          <CatalogueUploader name="catalog_url" defaultValue={v?.catalog_url ?? settings.catalog_url} />
+          <PdfUploader
+            name="catalog_url"
+            folder="catalogue"
+            emptyLabel="Upload catalogue PDF"
+            defaultValue={v?.catalog_url ?? settings.catalog_url}
+            hint={
+              <>
+                Visitors get a “Catalogue” download button in the header and footer. Click <b>Save settings</b> after uploading.
+              </>
+            }
+          />
           {e.catalog_url && <p className="mt-2 text-xs text-accent-700">{e.catalog_url}</p>}
         </Card>
 

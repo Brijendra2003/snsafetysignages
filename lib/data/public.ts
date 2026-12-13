@@ -4,6 +4,7 @@ import { isSupabaseConfigured } from "@/lib/env";
 import { createPublicClient } from "@/lib/supabase/public";
 import {
   seedCategories,
+  seedCertificates,
   seedClients,
   seedProducts,
   seedSettings,
@@ -11,6 +12,7 @@ import {
 } from "@/lib/seed";
 import type {
   Category,
+  Certificate,
   Client,
   Product,
   ProductWithCategory,
@@ -29,6 +31,7 @@ export const TAGS = {
   catalog: "catalog",
   clients: "clients",
   testimonials: "testimonials",
+  certificates: "certificates",
   settings: "settings",
 } as const;
 
@@ -150,6 +153,25 @@ export async function getTestimonials(): Promise<Testimonial[]> {
     return seedTestimonials;
   }
   return data as Testimonial[];
+}
+
+export async function getCertificates(): Promise<Certificate[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAGS.certificates);
+
+  if (!isSupabaseConfigured) return seedCertificates;
+  const { data, error } = await createPublicClient()
+    .from("certificates")
+    .select("*")
+    .eq("is_active", true)
+    .order("sort_order")
+    .order("title");
+  if (error) {
+    console.error("[getCertificates]", error.message);
+    return seedCertificates;
+  }
+  return data as Certificate[];
 }
 
 export async function getSettings(): Promise<SiteSettings> {

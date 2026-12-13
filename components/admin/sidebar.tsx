@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Award,
   Building2,
   ExternalLink,
   Inbox,
@@ -39,6 +40,7 @@ const groups = [
     label: "Website",
     items: [
       { href: "/admin/clients", label: "Clients", icon: Building2 },
+      { href: "/admin/certificates", label: "Certificates", icon: Award },
       { href: "/admin/testimonials", label: "Testimonials", icon: MessageSquareQuote },
       { href: "/admin/settings", label: "Settings", icon: Settings },
     ],

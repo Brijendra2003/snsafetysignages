@@ -1,7 +1,7 @@
 "use server";
 
 import { refresh } from "next/cache";
-import { clientSchema, settingsSchema, testimonialSchema } from "@/lib/admin-validation";
+import { certificateSchema, clientSchema, settingsSchema, testimonialSchema } from "@/lib/admin-validation";
 import { adminDb } from "@/lib/auth";
 import { bool, json, str, values } from "@/lib/form-data";
 import { refreshPublic } from "@/lib/revalidate";
@@ -60,6 +60,37 @@ export async function deleteTestimonial(id: string) {
   const { supabase } = await adminDb();
   await supabase.from("testimonials").delete().eq("id", id);
   refreshPublic("testimonials");
+  refresh();
+}
+
+export async function saveCertificate(id: string | null, _prev: ActionState, formData: FormData): Promise<ActionState> {
+  const { supabase } = await adminDb();
+  const parsed = certificateSchema.safeParse({
+    title: str(formData, "title"),
+    issuer: str(formData, "issuer"),
+    certificate_no: str(formData, "certificate_no"),
+    issued_on: str(formData, "issued_on"),
+    valid_until: str(formData, "valid_until"),
+    description: str(formData, "description"),
+    image_url: str(formData, "image_url"),
+    file_url: str(formData, "file_url"),
+    sort_order: str(formData, "sort_order") || "0",
+    is_active: bool(formData, "is_active"),
+  });
+  if (!parsed.success) return { ok: false, errors: fieldErrors(parsed.error), values: values(formData) };
+  const { error } = id
+    ? await supabase.from("certificates").update(parsed.data).eq("id", id)
+    : await supabase.from("certificates").insert(parsed.data);
+  if (error) return { ok: false, message: error.message, values: values(formData) };
+  refreshPublic("certificates");
+  refresh();
+  return { ok: true, message: id ? "Certificate updated." : "Certificate added." };
+}
+
+export async function deleteCertificate(id: string) {
+  const { supabase } = await adminDb();
+  await supabase.from("certificates").delete().eq("id", id);
+  refreshPublic("certificates");
   refresh();
 }
 

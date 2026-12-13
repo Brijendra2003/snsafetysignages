@@ -70,7 +70,8 @@ export function Header({ phone, whatsapp, logo, hasCatalogue, pathname }: Header
       <div className="container-page flex h-[4.5rem] items-center justify-between gap-6">
         {logo ?? <Logo />}
 
-        <nav aria-label="Main" className="hidden lg:block">
+        {/* Full nav from xl: five links + catalogue + quote buttons don't fit at lg widths. */}
+        <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-9 text-[0.95rem] font-medium text-ink-700">
             {mainNav.map((item) => {
               const active = isActive(pathname, item.href);
@@ -128,7 +129,7 @@ export function Header({ phone, whatsapp, logo, hasCatalogue, pathname }: Header
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="grid size-11 cursor-pointer place-items-center rounded-xl text-ink-900 ring-1 ring-ink-300/70 lg:hidden"
+            className="grid size-11 cursor-pointer place-items-center rounded-xl text-ink-900 ring-1 ring-ink-300/70 xl:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -136,7 +137,7 @@ export function Header({ phone, whatsapp, logo, hasCatalogue, pathname }: Header
       </div>
 
       {open && (
-        <div id="mobile-nav" className="anim-fade-in h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-ink-100 bg-white lg:hidden">
+        <div id="mobile-nav" className="anim-fade-in h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-ink-100 bg-white xl:hidden">
           <nav aria-label="Mobile" className="container-page py-6">
             <ul className="space-y-1">
               {mainNav.map((item, i) => (

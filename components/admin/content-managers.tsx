@@ -3,12 +3,20 @@
 import { Pencil, Plus, Star, Trash2 } from "lucide-react";
 import { useActionState, useEffect, useState, type ReactNode } from "react";
 import { deleteCategory, saveCategory } from "@/app/admin/actions/catalog";
-import { deleteClient, deleteTestimonial, saveClient, saveTestimonial } from "@/app/admin/actions/content";
+import {
+  deleteCertificate,
+  deleteClient,
+  deleteTestimonial,
+  saveCertificate,
+  saveClient,
+  saveTestimonial,
+} from "@/app/admin/actions/content";
 import { ConfirmAction, FormMessage, Modal, SubmitButton } from "@/components/admin/client-ui";
 import { ImageUploader } from "@/components/admin/image-uploader";
+import { PdfUploader } from "@/components/admin/pdf-uploader";
 import { adminInput, EmptyState, Field } from "@/components/admin/ui";
-import type { ActionState, Category, Client, Testimonial } from "@/lib/types";
-import { cldUrl, cn, initials, slugify } from "@/lib/utils";
+import type { ActionState, Category, Certificate, Client, Testimonial } from "@/lib/types";
+import { cldUrl, cn, formatDate, initials, slugify } from "@/lib/utils";
 
 type SaveAction = (id: string | null, prev: ActionState, fd: FormData) => Promise<ActionState>;
 const initial: ActionState = { ok: false };
@@ -230,6 +238,131 @@ export function ClientsManager({ clients }: { clients: Client[] }) {
                     </div>
                   </div>
                 </>
+              );
+            }}
+          </DialogForm>
+        )}
+      </Modal>
+    </>
+  );
+}
+
+/* ---------------- Certificates ---------------- */
+
+function isExpired(c: Certificate) {
+  return Boolean(c.valid_until && c.valid_until < new Date().toISOString().slice(0, 10));
+}
+
+export function CertificatesManager({ certificates }: { certificates: Certificate[] }) {
+  const [editing, setEditing] = useState<Certificate | "new" | null>(null);
+  const current = editing === "new" ? null : editing;
+  const close = () => setEditing(null);
+
+  return (
+    <>
+      <div className="mb-4 flex justify-end">
+        <AddButton onClick={() => setEditing("new")}>Add certificate</AddButton>
+      </div>
+      {certificates.length ? (
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {certificates.map((c) => (
+            <li key={c.id} className="flex flex-col rounded-2xl bg-white p-5 shadow-soft ring-1 ring-ink-100">
+              <div className="grid h-40 place-items-center overflow-hidden rounded-xl bg-ink-50">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={cldUrl(c.image_url, 400)} alt={c.title} className="max-h-36 max-w-[90%] object-contain" />
+              </div>
+              <div className="mt-3 flex items-start justify-between gap-2">
+                <p className="font-semibold text-ink-900">{c.title}</p>
+                <span
+                  className={cn(
+                    "shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold",
+                    !c.is_active ? "bg-ink-100 text-ink-500" : isExpired(c) ? "bg-accent-50 text-accent-700" : "bg-success-50 text-success-600",
+                  )}
+                >
+                  {!c.is_active ? "Hidden" : isExpired(c) ? "Expired" : "Live"}
+                </span>
+              </div>
+              {c.issuer && <p className="text-xs text-ink-500">{c.issuer}</p>}
+              <p className="mt-1 text-xs text-ink-500">
+                {c.certificate_no ? `No. ${c.certificate_no}` : null}
+                {c.certificate_no && c.valid_until ? " · " : null}
+                {c.valid_until ? `Valid till ${formatDate(c.valid_until)}` : null}
+              </p>
+              <div className="mt-auto flex gap-2 pt-4">
+                <button type="button" onClick={() => setEditing(c)} className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-ink-700 ring-1 ring-ink-200 hover:bg-ink-50">
+                  <Pencil className="size-4" /> Edit
+                </button>
+                <ConfirmAction action={deleteCertificate.bind(null, c.id)} confirm={`Delete certificate “${c.title}”?`}>
+                  <Trash2 className="size-4" />
+                </ConfirmAction>
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <EmptyState title="No certificates yet" text="Upload your ISO, BIS and other certificates to show them on the Certifications page." />
+      )}
+
+      <Modal open={editing !== null} onClose={close} title={current ? `Edit ${current.title}` : "Add certificate"} wide>
+        {editing !== null && (
+          <DialogForm save={saveCertificate} id={current?.id ?? null} onDone={close} key={current?.id ?? "new"}>
+            {(state) => {
+              const e = state.errors ?? {};
+              const v = state.values;
+              return (
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Field label="Certificate title" name="title" error={e.title} required className="sm:col-span-2">
+                    <input id="title" name="title" defaultValue={v?.title ?? current?.title} placeholder="ISO 9001:2015 Quality Management" className={adminInput} />
+                  </Field>
+                  <Field label="Issued by" name="issuer" error={e.issuer}>
+                    <input id="issuer" name="issuer" defaultValue={v?.issuer ?? current?.issuer ?? ""} placeholder="Bureau of Indian Standards" className={adminInput} />
+                  </Field>
+                  <Field label="Certificate number" name="certificate_no" error={e.certificate_no}>
+                    <input id="certificate_no" name="certificate_no" defaultValue={v?.certificate_no ?? current?.certificate_no ?? ""} className={adminInput} />
+                  </Field>
+                  <Field label="Issue date" name="issued_on" error={e.issued_on}>
+                    <input id="issued_on" name="issued_on" type="date" defaultValue={v?.issued_on ?? current?.issued_on ?? ""} className={adminInput} />
+                  </Field>
+                  <Field label="Valid until" name="valid_until" error={e.valid_until} hint="Leave empty if it does not expire">
+                    <input id="valid_until" name="valid_until" type="date" defaultValue={v?.valid_until ?? current?.valid_until ?? ""} className={adminInput} />
+                  </Field>
+                  <Field label="Description" name="description" error={e.description} className="sm:col-span-2">
+                    <textarea
+                      id="description"
+                      name="description"
+                      rows={3}
+                      defaultValue={v?.description ?? current?.description ?? ""}
+                      placeholder="What this certificate covers, e.g. manufacture of photoluminescent safety signs."
+                      className={adminInput}
+                    />
+                  </Field>
+                  <div>
+                    <ImageUploader
+                      name="image_url"
+                      multiple={false}
+                      folder="certificates"
+                      label="Certificate image *"
+                      defaultValue={v?.image_url ? [v.image_url] : current?.image_url ? [current.image_url] : []}
+                    />
+                    {e.image_url && <p className="mt-1.5 text-xs font-medium text-accent-700">{e.image_url}</p>}
+                  </div>
+                  <div>
+                    <p className="mb-1.5 text-sm font-semibold text-ink-900">PDF copy (optional)</p>
+                    <PdfUploader
+                      name="file_url"
+                      folder="certificates"
+                      emptyLabel="Upload certificate PDF"
+                      defaultValue={v?.file_url ?? current?.file_url}
+                      hint="Visitors can open the full PDF from the Certifications page."
+                    />
+                  </div>
+                  <Field label="Sort order" name="sort_order">
+                    <input id="sort_order" name="sort_order" type="number" min={0} defaultValue={v?.sort_order ?? current?.sort_order ?? 0} className={adminInput} />
+                  </Field>
+                  <div className="flex items-end pb-2.5">
+                    <ActiveCheckbox defaultChecked={current?.is_active ?? true} />
+                  </div>
+                </div>
               );
             }}
           </DialogForm>

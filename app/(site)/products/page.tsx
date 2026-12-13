@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Suspense } from "react";
 import { CtaSection } from "@/components/site/cta-section";
 import { PageHero } from "@/components/site/page-hero";
 import { ProductCatalog, ProductCatalogSkeleton } from "@/components/site/product-catalog";
-import { SignArt } from "@/components/ui/sign-art";
 import { getCategories, getProducts } from "@/lib/data/public";
 
 export const metadata: Metadata = {
@@ -28,13 +28,21 @@ export default async function ProductsPage() {
         }
         description="Every item below is manufactured at our Vasai unit. Pick what you need, add it to your quote basket, and we'll send one consolidated price, including custom sizes and materials."
         aside={
-          <div className="relative mx-auto aspect-square w-full max-w-sm">
-            <div className="blob absolute inset-4 bg-gradient-to-br from-white to-brand-100" />
-            <div className="anim-float absolute top-[6%] left-[10%] w-[52%]" style={{ ["--rot" as string]: "-6deg" }}>
-              <SignArt kind="mandatory" />
-            </div>
-            <div className="anim-float absolute right-[6%] bottom-[8%] w-[50%]" style={{ ["--rot" as string]: "6deg", ["--delay" as string]: "-3s" }}>
-              <SignArt kind="exit" />
+          <div className="relative mx-auto w-full max-w-sm">
+            <div aria-hidden className="absolute inset-6 rounded-[2rem] bg-success-600/40 blur-3xl" />
+            <div
+              className="anim-float relative overflow-hidden rounded-[2rem] shadow-lift ring-1 ring-white/60"
+              style={{ ["--rot" as string]: "-3deg", ["--dur" as string]: "8s", ["--dy" as string]: "-10px", ["--spin" as string]: "1deg" }}
+            >
+              <Image
+                src="/pages/products-exit-sign.jpg"
+                alt="Illuminated green LED exit sign with running man and left arrow"
+                width={1080}
+                height={1091}
+                priority
+                sizes="384px"
+                className="h-auto w-full"
+              />
             </div>
           </div>
         }

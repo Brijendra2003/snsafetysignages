@@ -3,7 +3,10 @@
  * (or if a query fails). It mirrors the seed rows in supabase/schema.sql so the
  * site looks the same before and after the database is connected.
  */
-import type { Category, Client, Product, SiteSettings, Testimonial } from "./types";
+import type { Category, Certificate, Client, Product, SiteSettings, Testimonial } from "./types";
+
+/** No placeholder certificates: showing made-up certifications would be misleading. */
+export const seedCertificates: Certificate[] = [];
 
 export const seedSettings: SiteSettings = {
   phone: "+91 85300 72419",

@@ -3,6 +3,7 @@ import { cache } from "react";
 import { adminDb } from "@/lib/auth";
 import type {
   Category,
+  Certificate,
   Client,
   Lead,
   LeadStatus,
@@ -210,6 +211,12 @@ export async function listClients() {
   const { supabase } = await adminDb();
   const { data } = await supabase.from("clients").select("*").order("sort_order").order("name");
   return (data ?? []) as Client[];
+}
+
+export async function listCertificates() {
+  const { supabase } = await adminDb();
+  const { data } = await supabase.from("certificates").select("*").order("sort_order").order("title");
+  return (data ?? []) as Certificate[];
 }
 
 export async function listTestimonials() {

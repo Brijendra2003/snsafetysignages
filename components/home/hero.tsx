@@ -6,7 +6,7 @@ import { ButtonAnchor, ButtonLink } from "@/components/ui/button";
 import { FloatingDecor } from "@/components/ui/floating-decor";
 import { characters } from "@/lib/characters";
 import { getSettings } from "@/lib/data/public";
-import { standards, telLink, whatsappLink } from "@/lib/site";
+import { telLink, whatsappLink } from "@/lib/site";
 
 /** Product photo stage shown until a 3D hero character is supplied. Images live in /public/hero. */
 function HeroScene() {
@@ -25,14 +25,14 @@ function HeroScene() {
           className="h-auto w-full drop-shadow-[0_18px_22px_rgba(15,23,42,0.18)]"
         />
       </div>
-      <div className="anim-float absolute top-[58%] left-[6%] w-[27%]" style={{ ["--rot" as string]: "-5deg", ["--dur" as string]: "8s", ["--delay" as string]: "-2s", ["--spin" as string]: "3deg" }}>
+      <div className="anim-float absolute top-[56%] left-[5%] w-[28%]" style={{ ["--rot" as string]: "-5deg", ["--dur" as string]: "8s", ["--delay" as string]: "-2s", ["--spin" as string]: "3deg" }}>
         <Image
           src="/hero/glow-exit-sign-arrow.png"
-          alt="Glow-in-the-dark exit sign with direction arrow"
-          width={636}
-          height={323}
-          sizes="(min-width: 640px) 162px, 27vw"
-          className="h-auto w-full drop-shadow-[0_8px_14px_rgba(22,163,74,0.25)]"
+          alt="LED fire exit sign with left arrow"
+          width={673}
+          height={490}
+          sizes="(min-width: 640px) 168px, 28vw"
+          className="h-auto w-full drop-shadow-[0_12px_18px_rgba(15,23,42,0.2)]"
         />
       </div>
       <div className="anim-float absolute top-[32%] right-[5%] w-[28%]" style={{ ["--rot" as string]: "4deg", ["--dur" as string]: "9s", ["--delay" as string]: "-4s", ["--spin" as string]: "-3deg" }}>
@@ -77,13 +77,10 @@ export async function Hero() {
             className="mt-5 text-[2.6rem] leading-[0.98] font-extrabold tracking-[-0.04em] sm:text-6xl lg:text-[3.9rem] xl:text-[4.3rem]"
           >
             <span className="anim-intro block" style={{ ["--d" as string]: "100ms" }}>
-              Safety Signages
-            </span>
-            <span className="anim-intro block" style={{ ["--d" as string]: "160ms" }}>
-              built for
+              We Create Signs.
             </span>
             <span className="anim-intro relative inline-block text-accent-600" style={{ ["--d" as string]: "220ms" }}>
-              safer workplaces.
+              We Protect Lives.
               <svg aria-hidden viewBox="0 0 300 20" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-3 w-full text-safety-400">
                 <path className="anim-draw" pathLength={1} d="M4 14 C 80 4, 200 4, 296 12" stroke="currentColor" strokeWidth="6" fill="none" strokeLinecap="round" />
               </svg>
@@ -126,18 +123,6 @@ export async function Hero() {
             <li className="flex items-center gap-1.5">
               <Zap className="size-4 text-accent-600" /> Bulk &amp; custom orders welcome
             </li>
-          </ul>
-
-          <ul aria-label="Standards we comply with" className="mt-6 flex flex-wrap items-center gap-2">
-            {standards.map((s, i) => (
-              <li
-                key={s}
-                className="anim-pop rounded-full bg-white px-4 py-1.5 text-sm font-bold text-ink-900 shadow-soft ring-1 ring-ink-100 transition hover:-translate-y-0.5 hover:ring-accent-500"
-                style={{ ["--d" as string]: `${760 + i * 70}ms` }}
-              >
-                {s}
-              </li>
-            ))}
           </ul>
         </div>
 

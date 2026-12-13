@@ -1,7 +1,7 @@
 "use client";
 
 import { ExternalLink, FileText, FileUp, LoaderCircle, Trash2 } from "lucide-react";
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { uploadToCloudinary } from "@/lib/cloudinary-upload";
 
 // Cloudinary's free plan caps raw files at 10 MB.
@@ -9,17 +9,29 @@ const MAX_BYTES = 10 * 1024 * 1024;
 
 function fileName(url: string) {
   try {
-    return decodeURIComponent(new URL(url).pathname.split("/").pop() ?? "catalogue.pdf");
+    return decodeURIComponent(new URL(url).pathname.split("/").pop() ?? "document.pdf");
   } catch {
     return url;
   }
 }
 
 /**
- * Uploads the product catalogue PDF to Cloudinary and keeps its URL in a hidden
- * `name` input, so the surrounding settings form saves it like any other field.
+ * Uploads a single PDF to Cloudinary (as a raw file) and keeps its URL in a hidden
+ * `name` input, so the surrounding form saves it like any other field.
  */
-export function CatalogueUploader({ name, defaultValue }: { name: string; defaultValue: string | null }) {
+export function PdfUploader({
+  name,
+  defaultValue,
+  folder,
+  emptyLabel = "Upload PDF",
+  hint,
+}: {
+  name: string;
+  defaultValue: string | null | undefined;
+  folder: string;
+  emptyLabel?: string;
+  hint?: ReactNode;
+}) {
   const [url, setUrl] = useState(defaultValue ?? "");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -38,7 +50,7 @@ export function CatalogueUploader({ name, defaultValue }: { name: string; defaul
     }
     setBusy(true);
     try {
-      setUrl(await uploadToCloudinary(file, "catalogue", "raw"));
+      setUrl(await uploadToCloudinary(file, folder, "raw"));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Upload failed");
     } finally {
@@ -73,7 +85,7 @@ export function CatalogueUploader({ name, defaultValue }: { name: string; defaul
           <button
             type="button"
             onClick={() => setUrl("")}
-            aria-label="Remove catalogue"
+            aria-label="Remove PDF"
             className="grid size-9 cursor-pointer place-items-center rounded-lg text-ink-400 ring-1 ring-ink-200 hover:text-accent-700"
           >
             <Trash2 className="size-4" />
@@ -89,10 +101,10 @@ export function CatalogueUploader({ name, defaultValue }: { name: string; defaul
             handleFile(e.dataTransfer.files[0]);
           }}
           disabled={busy}
-          className="flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-ink-300 px-4 py-8 text-ink-500 transition hover:border-brand-600 hover:bg-brand-50 hover:text-brand-700 disabled:cursor-wait"
+          className="flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-ink-300 px-4 py-6 text-ink-500 transition hover:border-brand-600 hover:bg-brand-50 hover:text-brand-700 disabled:cursor-wait"
         >
           {busy ? <LoaderCircle className="size-6 animate-spin" /> : <FileUp className="size-6" />}
-          <span className="text-sm font-semibold">{busy ? "Uploading…" : "Upload catalogue PDF"}</span>
+          <span className="text-sm font-semibold">{busy ? "Uploading…" : emptyLabel}</span>
           <span className="text-xs">Click or drop a file here</span>
         </button>
       )}
@@ -100,9 +112,7 @@ export function CatalogueUploader({ name, defaultValue }: { name: string; defaul
       <input ref={inputRef} type="file" accept="application/pdf,.pdf" className="hidden" onChange={(e) => handleFile(e.target.files?.[0])} />
 
       {error && <p className="mt-2 text-xs font-medium text-accent-700">{error}</p>}
-      <p className="mt-1.5 text-xs text-ink-500">
-        PDF up to 10 MB. Visitors get a “Catalogue” download button in the header and footer. Click <b>Save settings</b> after uploading.
-      </p>
+      <p className="mt-1.5 text-xs text-ink-500">PDF up to 10 MB.{hint ? <> {hint}</> : null}</p>
     </div>
   );
 }
